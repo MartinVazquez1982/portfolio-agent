@@ -5,7 +5,9 @@ import operator
 
 class AgentState(TypedDict):
     question: str
-    validation_question: bool
+    validation_result: bool
+    validation_reason: str
+    language: str
     retrieved_docs: list[str]
     need_more_info: bool
     search_attempts: int

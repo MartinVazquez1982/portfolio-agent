@@ -1,18 +1,23 @@
-from app.agent.state import AgentState
-from app.agent.chains import validate_chain, search_chain, generate_chain
+from agent.state import AgentState
+from agent.chains import validate_chain, search_chain, generate_chain
 
 
 def validate_question(state: AgentState) -> dict:
     result = validate_chain.invoke({"question": state["question"]})
-    is_relevant = (
-        "RELEVANT" in result.content.upper()
-        and "IRRELEVANT" not in result.content.upper()
-    )
-    return {"validation_question": is_relevant}
+    return {
+        "validation_result": result.is_relevant,
+        "validation_reason": result.reason,
+        "language": result.language,
+    }
 
+_INVALID_RESPONSES = {
+    "en": "I'm sorry, I can only answer questions related to Martin Vazquez Arispe's professional background. Please ask me about his work experience, skills, education, or projects.",
+    "es": "Lo siento, solo puedo responder preguntas relacionadas con el perfil profesional de Martin Vazquez Arispe. Por favor preguntame sobre su experiencia laboral, habilidades, educación o proyectos.",
+}
 
-def responde_invalid_input(state: AgentState) -> dict:
-    return state
+def invalid_input(state: AgentState) -> dict:
+    language = state.get("language", "en")
+    return {"response": _INVALID_RESPONSES.get(language, _INVALID_RESPONSES["en"])}
 
 
 def retrieve_information(state: AgentState) -> dict:
