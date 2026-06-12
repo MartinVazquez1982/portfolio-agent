@@ -1,0 +1,103 @@
+personal:
+  name: Martin Vazquez Arispe
+  role: Software Engineer / AI Engineer
+  location: Tandil, Buenos Aires, Argentina
+  availability: 
+    - full-time remoto
+    - part-time remoto
+    - freelance remoto
+    - full-time on-site (Tandil, Buenos Aires, Argentina)
+    - part-time on-site (Tandil, Buenos Aires, Argentina)
+  languages:
+    - Spanish (native)
+    - English (A2, in progress)
+
+contact:
+  github: https://github.com/MartinVazquez1982
+  portfolio: https://martinvazquez1982.github.io/my_portfolio_page/
+  linkedin: https://www.linkedin.com/in/martin-vazquez-arispe/
+
+summary: > 
+  Systems Engineer based in Argentina specializing in backend development
+  and agentic AI systems. Experienced with LangChain/LangGraph, RAG
+  architectures, and full-stack deployments using Python, Go, FastAPI,
+  Spring Boot, and Angular. Currently focused on AI/ML Engineering roles,
+  building agentic systems and expanding into cloud infrastructure (AWS, Kubernetes).
+
+stack:
+  languages:
+    - Python
+    - Go
+    - TypeScript
+    - JavaScript
+
+  ai_ml:
+    - LangChain
+    - LangGraph
+    - RAG (Retrieval Augmented Generation)
+    - FAISS
+    - Antropic API
+    - OpenAI API
+    - MCP
+
+  backend:
+    - FastAPI
+    - NestJS
+
+  frontend:
+    - Angular
+
+  databases:
+    - PostgreSQL
+    - MongoDB
+    - Redis
+
+  infrastructure:
+    - Docker
+    - Kubernetes (currently studying)
+    - RabbitMQ
+    - FIX protocol
+
+  other:
+    - n8n
+    - Git
+
+interests:
+  roles:
+    - AI Engineer
+    - ML Engineer
+    - Backend Engineer
+  areas:
+    - Agentic systems
+    - Microservices architecture
+    - Process automation
+  currently_learning:
+    - AWS Cloud Practitioner certification
+    - Kubernetes
+    - English
+
+certifications:
+  Fundamentals of Deep Learning:
+    provider: Nvidia Deep Learning Institute
+    date: 2025-08
+  Generative AI with Diffusion Models:
+    provider: Nvidia Deep Learning Institute
+    date: 2024-02
+  Building Transformers-Based Natural Language Processing Applications:
+    provider: Nvidia Deep Learning Institute
+    date: 2024-07
+  Git and Github Basics:
+    provider: Desafio Latam
+    date: 2024-04
+  Python for data analysis:
+    provider: Desafio Latam
+    date: 2024-05
+  Elementary English Course:
+    provider: CCB Institute
+    date: 2024-12
+  AWS Cloud Practitioner Essentials:
+    provider: AWS Training and Certification
+    date: 2025-09
+  Instroduction to DevOps:
+    provider: Coursera
+    date: 2025-03
