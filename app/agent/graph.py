@@ -1,5 +1,6 @@
 from agent.state import AgentState
-from langgraph.graph import StateGraph, START, END  
+from config import settings
+from langgraph.graph import StateGraph, START, END
 from agent.nodes import (
     validate_question,
     retrieve_information,
@@ -13,10 +14,12 @@ from agent.nodes import (
 def build_agent_graph() -> StateGraph[AgentState]:
     graph = StateGraph(AgentState)
     
+    # Nodes
     graph.add_node("validate_question", validate_question)
     graph.add_node("retrieve", retrieve_information)
     graph.add_node("invalid_input", invalid_input)
     
+    # Edges
     graph.add_edge(START, "validate_question")
     graph.add_conditional_edges(
         "validate_question", 
@@ -52,4 +55,4 @@ def build_agent_graph() -> StateGraph[AgentState]:
     graph.add_edge("update_memory", END)
     '''
     
-    return graph.compile()
+    return graph.compile(checkpointer=settings.get_checkpointer())

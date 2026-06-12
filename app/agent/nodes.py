@@ -1,9 +1,10 @@
 from agent.state import AgentState
 from agent.chains import validate_chain, search_chain, generate_chain
+from langchain_core.messages import AIMessage
 
 
 def validate_question(state: AgentState) -> dict:
-    result = validate_chain.invoke({"question": state["question"]})
+    result = validate_chain.invoke({"question": state["messages"][-1].content})
     return {
         "validation_result": result.is_relevant,
         "validation_reason": result.reason,
@@ -17,7 +18,7 @@ _INVALID_RESPONSES = {
 
 def invalid_input(state: AgentState) -> dict:
     language = state.get("language", "en")
-    return {"response": _INVALID_RESPONSES.get(language, _INVALID_RESPONSES["en"])}
+    return {"messages": [AIMessage(content=_INVALID_RESPONSES.get(language))]}
 
 
 def retrieve_information(state: AgentState) -> dict:
@@ -27,7 +28,7 @@ def retrieve_information(state: AgentState) -> dict:
 def search_additional_information(state: AgentState) -> dict:
     retrieved_docs = "\n".join(state.get("retrieved_docs", []))
     result = search_chain.invoke({
-        "question": state["question"],
+        "question": state["messages"][-1].content,
         "retrieved_docs": retrieved_docs or "Sin contexto previo.",
     })
     return {
@@ -43,7 +44,7 @@ def decide_search_more_information(state: AgentState) -> dict:
 def generate_response(state: AgentState) -> dict:
     retrieved_docs = "\n".join(state.get("retrieved_docs", []))
     result = generate_chain.invoke({
-        "question": state["question"],
+        "question": state["messages"][-1].content,
         "retrieved_docs": retrieved_docs or "Sin información recuperada.",
         "search_results": state.get("search_results", "Sin información adicional."),
     })

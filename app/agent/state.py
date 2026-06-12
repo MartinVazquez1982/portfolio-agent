@@ -4,7 +4,7 @@ import operator
 
 
 class AgentState(TypedDict):
-    question: str
+    messages: Annotated[Sequence[BaseMessage], operator.add]
     validation_result: bool
     validation_reason: str
     language: str
@@ -12,5 +12,3 @@ class AgentState(TypedDict):
     need_more_info: bool
     search_attempts: int
     search_results: str
-    response: str
-    messages: Annotated[Sequence[BaseMessage], operator.add]

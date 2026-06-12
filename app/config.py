@@ -58,5 +58,9 @@ class Settings(BaseSettings):
             )
         else:
             raise ValueError(f"Proveedor de embeddings no soportado: {self.embedding_provider}")
+        
+    def get_checkpointer(self):
+        from langgraph.checkpoint.memory import MemorySaver
+        return MemorySaver()
 
 settings = Settings()
