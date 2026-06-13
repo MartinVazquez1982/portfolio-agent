@@ -3,6 +3,7 @@ from config import settings
 from langgraph.graph import StateGraph, START, END
 from agent.nodes import (
     validate_question,
+    rewrite_question,
     retrieve_information,
     invalid_input,
     decide_search_more_information,
@@ -16,15 +17,17 @@ def build_agent_graph() -> StateGraph[AgentState]:
     
     # Nodes
     graph.add_node("validate_question", validate_question)
+    graph.add_node("rewrite_question", rewrite_question)
     graph.add_node("retrieve", retrieve_information)
     graph.add_node("invalid_input", invalid_input)
-    
+
     # Edges
     graph.add_edge(START, "validate_question")
     graph.add_conditional_edges(
-        "validate_question", 
-        lambda state: "retrieve" if state.get("validation_result") else "invalid_input"
+        "validate_question",
+        lambda state: "rewrite_question" if state.get("validation_result") else "invalid_input"
     )
+    graph.add_edge("rewrite_question", "retrieve")
     graph.add_edge("retrieve", END)
     graph.add_edge("invalid_input", END)
 

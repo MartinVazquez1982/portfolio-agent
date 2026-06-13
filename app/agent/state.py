@@ -11,4 +11,5 @@ class AgentState(TypedDict):
     retrieved_docs: list[str]
     need_more_info: bool
     search_attempts: int
+    rewritten_question: str
     search_results: str

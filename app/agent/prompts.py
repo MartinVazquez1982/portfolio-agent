@@ -1,10 +1,13 @@
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 validate_prompt = ChatPromptTemplate.from_messages(
     [
         ("system", """You are an intent detection node for a portfolio assistant of Martin Vazquez Arispe, a Systems Engineer based in Tandil, Argentina.
 
-        Your only job is to classify whether the user's question is answerable by an agent that exclusively knows about Martin's professional background, and to detect the language of the question.
+        Your only job is to classify whether the user's LAST message is answerable by an agent that exclusively knows about Martin's professional background, and to detect the language of that last message.
+
+        You will receive the full conversation history. Always evaluate the LAST user message.
+        Use the prior conversation only to understand if a short follow-up (e.g. "tell me more", "and his education?") refers to an in-scope topic.
 
         The user may write in English or Spanish.
 
@@ -24,9 +27,25 @@ validate_prompt = ChatPromptTemplate.from_messages(
         ## OUTPUT
         Set is_relevant to true if IN_SCOPE, false if OUT_OF_SCOPE.
         Provide a brief one-sentence reason.
-        Set language to "es" if the question is written in Spanish, or "en" if written in English.
+        Set language to "es" if the last message is written in Spanish, or "en" if written in English.
         Do not answer the user's question. Do not add any extra text."""),
-        ("human", "{question}"),
+        MessagesPlaceholder(variable_name="messages"),
+    ]
+)
+
+rewrite_prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", """You are a query rewriting node for a RAG (Retrieval-Augmented Generation) system.
+
+        Your task is to rewrite the user's LAST message into a clear, standalone search query optimized for document retrieval about Martin Vazquez Arispe's professional background.
+
+        Rules:
+        1. Use the conversation history to resolve any references or implicit context (e.g. "tell me more", "what about that?", pronouns referring to a previous topic).
+        2. The output must be fully self-contained — a reader with no prior context must understand exactly what is being asked.
+        3. If the last message is NOT in English, translate the rewritten query to English.
+        4. If the last message IS in English, do NOT translate — only rewrite for retrieval clarity.
+        5. Output ONLY the rewritten query. No explanation, no extra text."""),
+        MessagesPlaceholder(variable_name="messages"),
     ]
 )
 

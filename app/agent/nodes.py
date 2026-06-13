@@ -1,10 +1,10 @@
 from agent.state import AgentState
-from agent.chains import validate_chain, search_chain, generate_chain
+from agent.chains import validate_chain, rewrite_chain, search_chain, generate_chain
 from langchain_core.messages import AIMessage
 
 
 def validate_question(state: AgentState) -> dict:
-    result = validate_chain.invoke({"question": state["messages"][-1].content})
+    result = validate_chain.invoke({"messages": state["messages"]})
     return {
         "validation_result": result.is_relevant,
         "validation_reason": result.reason,
@@ -21,8 +21,13 @@ def invalid_input(state: AgentState) -> dict:
     return {"messages": [AIMessage(content=_INVALID_RESPONSES.get(language))]}
 
 
+def rewrite_question(state: AgentState) -> dict:
+    result = rewrite_chain.invoke({"messages": state["messages"]})
+    return {"rewritten_question": result}
+
+
 def retrieve_information(state: AgentState) -> dict:
-    return state
+    return {}
 
 
 def search_additional_information(state: AgentState) -> dict:
