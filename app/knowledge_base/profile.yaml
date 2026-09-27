@@ -30,6 +30,7 @@ stack:
     - Go
     - TypeScript
     - JavaScript
+    - Java
 
   ai_ml:
     - LangChain

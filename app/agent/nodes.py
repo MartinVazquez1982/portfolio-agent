@@ -1,6 +1,10 @@
 from agent.state import AgentState
-from agent.chains import validate_chain, rewrite_chain, search_chain, generate_chain
+from agent.llm import get_llm
+from agent.tools import get_tools
+from agent.chains import validate_chain
+from agent.prompts import agent_prompt
 from langchain_core.messages import AIMessage
+from langchain.agents import create_agent
 
 
 def validate_question(state: AgentState) -> dict:
@@ -21,40 +25,9 @@ def invalid_input(state: AgentState) -> dict:
     return {"messages": [AIMessage(content=_INVALID_RESPONSES.get(language))]}
 
 
-def rewrite_question(state: AgentState) -> dict:
-    result = rewrite_chain.invoke({"messages": state["messages"]})
-    return {"rewritten_question": result}
-
-
-def retrieve_information(state: AgentState) -> dict:
-    return {}
-
-
-def search_additional_information(state: AgentState) -> dict:
-    retrieved_docs = "\n".join(state.get("retrieved_docs", []))
-    result = search_chain.invoke({
-        "question": state["messages"][-1].content,
-        "retrieved_docs": retrieved_docs or "Sin contexto previo.",
-    })
-    return {
-        "search_results": result.content,
-        "search_attempts": state.get("search_attempts", 0) + 1,
-    }
-
-
-def decide_search_more_information(state: AgentState) -> dict:
-    return state
-
-
-def generate_response(state: AgentState) -> dict:
-    retrieved_docs = "\n".join(state.get("retrieved_docs", []))
-    result = generate_chain.invoke({
-        "question": state["messages"][-1].content,
-        "retrieved_docs": retrieved_docs or "Sin información recuperada.",
-        "search_results": state.get("search_results", "Sin información adicional."),
-    })
-    return {"response": result.content}
-
-
-def update_memory(state: AgentState) -> dict:
-    return state
+tool_loop = create_agent(
+    model=get_llm(),
+    tools=get_tools(),
+    system_prompt=agent_prompt,
+    name="tool_loop",
+)
